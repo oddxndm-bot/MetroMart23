@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101316">
+  <meta name="description" content="MetroStroy — игровой проект Garry's Mod на базе Metrostroi. Новости, сообщество и дополнения.">
+  <title>MetroStroy — Метро начинается здесь</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+    :root{--bg:#0d1012;--panel:#151a1d;--panel2:#1b2226;--text:#f2f4f3;--muted:#9aa5a8;--red:#e43b3b;--red2:#ff5650;--line:rgba(255,255,255,.09);--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,#7f171b,var(--red),#ff8072)}
+    header{position:sticky;top:0;z-index:20;background:rgba(13,16,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
+    .brand-mark{width:42px;height:42px;border:2px solid var(--red);border-radius:12px;display:grid;place-items:center;color:var(--red);font-family:Oswald,sans-serif;font-size:23px;transform:skew(-5deg)}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:3px}
+    nav{display:flex;align-items:center;gap:30px;color:#c5ccce;font-size:13px;font-weight:700}
+    nav a{transition:.2s}nav a:hover,nav a.active{color:#fff}
+    .nav-cta,.btn{border:0;border-radius:9px;background:var(--red);color:white;padding:13px 19px;font-weight:800;font-size:12px;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 28px #e43b3b35}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:9px 12px}
+    .hero{position:relative;min-height:630px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0d1012 0%,rgba(13,16,18,.96) 34%,rgba(13,16,18,.42) 100%),linear-gradient(0deg,#0d1012 0%,transparent 42%),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85') center 48%/cover}
+    .hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.018) 91px 92px);pointer-events:none}
+    .hero-content{position:relative;z-index:1;padding:90px 0;max-width:690px}
+    .eyebrow{display:flex;align-items:center;gap:11px;color:#ff7770;text-transform:uppercase;letter-spacing:.22em;font-size:10px;font-weight:800}
+    .eyebrow:before{content:"";width:34px;height:2px;background:var(--red)}
+    h1,h2,h3,p{margin-top:0}h1{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(54px,8vw,100px);line-height:.98;letter-spacing:.01em;margin:24px 0}
+    h1 span{color:var(--red)}.hero p{max-width:540px;color:#b5bec0;line-height:1.85;font-size:15px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17)}.btn.secondary:hover{background:rgba(255,255,255,.12)}
+    .hero-note{display:flex;gap:22px;margin-top:54px;color:#a8b1b3;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.hero-note b{color:#fff;font-size:15px;display:block;margin-bottom:4px}
+    .hero-note span{border-left:2px solid var(--red);padding-left:12px}
+    .section{padding:94px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+    .section-kicker{color:var(--red2);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+    h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,53px);line-height:1.05;margin-bottom:0}
+    .section-desc{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+    .news-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+    .news-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;transition:.25s}
+    .news-card:hover{transform:translateY(-5px);border-color:#e43b3b70}
+    .news-visual{height:130px;position:relative;overflow:hidden;background:linear-gradient(135deg,#402023,#171b1e)}
+    .news-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(228,59,59,.28)),repeating-linear-gradient(135deg,transparent 0 28px,rgba(255,255,255,.04) 29px 30px)}
+    .news-visual .visual-text{position:absolute;right:18px;bottom:-16px;font:700 86px Oswald;color:#ffffff12}
+    .news-body{padding:22px;display:flex;flex-direction:column;flex:1}
+    .meta{display:flex;justify-content:space-between;color:#899497;font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+    .tag{color:#ff7770}.news-card h3{font-size:17px;margin-bottom:9px}.news-card p{color:var(--muted);font-size:12px;line-height:1.75;margin-bottom:18px}
+    .read{margin-top:auto;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .read:after{content:" ↗";color:var(--red)}
+    .about{background:#121719;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about-art{min-height:390px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(0deg,#111719 0%,transparent 65%),url('https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=1200&q=85') center/cover}
+    .about-art:after{content:"MS / 01";position:absolute;bottom:25px;left:27px;font:600 42px Oswald;color:white;letter-spacing:.05em}
+    .art-label{position:absolute;top:22px;left:22px;background:var(--red);padding:9px 12px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.16em}
+    .about-copy p{color:var(--muted);font-size:14px;line-height:1.95;margin:22px 0}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 30px}
+    .feature{padding:15px;background:#1a2124;border:1px solid var(--line);border-radius:9px;font-size:11px;font-weight:700}
+    .feature b{color:var(--red);font-size:18px;display:block;margin-bottom:6px}
+    .community{padding:72px 0;background:linear-gradient(110deg,#451a1e,#1b1719 58%,#111719);border-bottom:1px solid var(--line)}
+    .community-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .community h2{max-width:620px}.community p{color:#d0bfc0;font-size:13px;line-height:1.8;max-width:570px;margin:16px 0 0}
+    .workshop{background:#0d1012}.workshop-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+    .workshop-panel p{color:var(--muted);font-size:13px;line-height:1.8;max-width:650px;margin:14px 0 0}
+    .workshop-icon{width:82px;height:82px;border-radius:20px;background:#20292d;display:grid;place-items:center;font-size:35px}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#788386;font-size:10px;letter-spacing:.08em}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:white}
+    .modal{position:fixed;inset:0;z-index:40;background:#050708d9;display:none;place-items:center;padding:20px}.modal.open{display:grid}
+    .modal-box{width:min(540px,100%);background:#171e21;border:1px solid var(--line);border-radius:15px;padding:30px;position:relative}
+    .modal-box h3{font:600 28px Oswald;text-transform:uppercase}.modal-box p{color:var(--muted);font-size:13px;line-height:1.8}.close{position:absolute;right:16px;top:12px;background:none;border:0;color:white;font-size:26px;cursor:pointer}
+    .empty-collection{margin-top:20px;padding:22px;border:1px dashed #596367;border-radius:10px;color:#aab4b6;font-size:12px;line-height:1.8}
+    @media(max-width:850px){nav{gap:15px}.nav-cta{display:none}.news-grid{grid-template-columns:1fr 1fr}.news-card:first-child{grid-column:span 2}.about-grid{gap:32px}.community-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:640px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:70px}.menu-btn{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 24px;background:#111719;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{min-height:620px;background-position:60% center}.hero-content{padding:76px 0}.hero-note{gap:12px;flex-wrap:wrap}.section{padding:70px 0}.section-head{display:block}.section-desc{margin-top:17px}.news-grid{grid-template-columns:1fr}.news-card:first-child{grid-column:auto}.about-grid{grid-template-columns:1fr}.about-art{min-height:280px;order:2}.features{grid-template-columns:1fr 1fr}.workshop-panel{grid-template-columns:1fr}.workshop-icon{display:none}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="MetroStroy — главная"><span class="brand-mark">M</span><span>METROSTROY<small>GARRY'S MOD PROJECT</small></span></a>
+      <nav id="nav">
+        <a href="#updates" class="active">Обновления</a><a href="#about">О нас</a><a href="#discord">Discord</a><a href="#workshop">Steam Workshop</a>
+      </nav>
+      <a class="nav-cta" data-link="discord" href="#discord">Присоединиться <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap"><div class="hero-content">
+        <div class="eyebrow">Garry's Mod · Metrostroi</div>
+        <h1>ТВОЁ МЕТРО.<br><span>ТВОЯ ИСТОРИЯ.</span></h1>
+        <p>MetroStroy — игровой проект, созданный для тех, кто ценит атмосферу метрополитена, командную работу и реалистичный игровой процесс в Garry’s Mod.</p>
+        <div class="hero-actions"><a class="btn" data-link="discord" href="#discord">Наш Discord <span>↗</span></a><a class="btn secondary" href="#updates">Последние обновления <span>↓</span></a></div>
+        <div class="hero-note"><span><b>METROSTROY</b>Игровой проект</span><span><b>GARRY'S MOD</b>Платформа проекта</span><span><b>METROSTROI</b>Атмосфера метро</span></div>
+      </div></div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">Будь в курсе событий</div><h2>Последние обновления</h2></div><p class="section-desc">Следи за развитием проекта: здесь будут появляться новости, изменения, анонсы и важные объявления сервера.</p></div>
+        <div class="news-grid">
+          <article class="news-card"><div class="news-visual"><span class="visual-text">01</span></div><div class="news-body"><div class="meta"><span class="tag">Объявление</span><span>Скоро</span></div><h3>Добро пожаловать в MetroStroy</h3><p>Мы готовим пространство, где любители Metrostroi смогут погрузиться в атмосферу работы метрополитена.</p><a class="read" href="#about">О проекте</a></div></article>
+          <article class="news-card"><div class="news-visual" style="background:linear-gradient(135deg,#202c32,#151a1d)"><span class="visual-text">02</span></div><div class="news-body"><div class="meta"><span class="tag">Разработка</span><span>В работе</span></div><h3>Работа над сервером</h3><p>Настраиваем игровой процесс, подбираем дополнения и улучшаем качество проекта.</p><a class="read" href="#workshop">Дополнения</a></div></article>
+          <article class="news-card"><div class="news-visual" style="background:linear-gradient(135deg,#382c25,#151a1d)"><span class="visual-text">03</span></div><div class="news-body"><div class="meta"><span class="tag">Сообщество</span><span>Открыто</span></div><h3>Присоединяйся к нам</h3><p>Общайся с игроками, задавай вопросы и следи за новостями в Discord.</p><a class="read" data-link="discord" href="#discord">Перейти в Discord</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art"><span class="art-label">О ПРОЕКТЕ / 2026</span></div>
+        <div class="about-copy"><div class="section-kicker">Кто мы такие</div><h2>Больше, чем<br>просто игра</h2>
+          <p><b style="color:#fff">MetroStroy</b> — игровой проект по Garry’s Mod на базе Metrostroi. Наша идея — создать интересную и живую игровую среду, в которой каждый сможет почувствовать себя частью большого метрополитена.</p>
+          <p>Мы стремимся объединить игроков, которым интересны поезда, станции, маршруты и слаженная работа команды. Проект развивается вместе с сообществом: мы прислушиваемся к предложениям и постепенно улучшаем игровой опыт.</p>
+          <div class="features"><div class="feature"><b>01</b>Атмосфера метрополитена</div><div class="feature"><b>02</b>Командная игра</div><div class="feature"><b>03</b>Развитие проекта</div><div class="feature"><b>04</b>Сообщество игроков</div></div>
+          <a class="btn" data-link="discord" href="#discord">Стать частью проекта ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="discord"><div class="wrap community-inner">
+      <div><div class="section-kicker">Наше сообщество</div><h2>На связи вне игры</h2><p>Заходи на наш Discord-сервер: общайся с участниками, узнавай новости, задавай вопросы и участвуй в жизни MetroStroy.</p></div>
+      <a class="btn" data-link="discord" href="#discord">Перейти в Discord ↗</a>
+    </div></section>
+
+    <section class="section workshop" id="workshop"><div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">Дополнения проекта</div><h2>Steam Workshop</h2></div><p class="section-desc">Все необходимые аддоны и материалы проекта собраны в коллекции Steam Workshop.</p></div>
+      <div class="workshop-panel"><div><h3 style="font:600 25px Oswald;text-transform:uppercase;margin:0">Коллекция MetroStroy</h3><p>Открой коллекцию, подпишись на необходимые дополнения и подготовь Garry’s Mod к игре на нашем сервере.</p><div style="margin-top:22px"><button class="btn" id="workshopBtn">Открыть коллекцию ↗</button></div></div><div class="workshop-icon">♧</div></div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><div>© 2026 METROSTROY. НЕОФИЦИАЛЬНЫЙ ИГРОВОЙ ПРОЕКТ.</div><div class="footer-links"><a href="#updates">Обновления</a><a href="#about">О нас</a><a data-link="discord" href="#discord">Discord</a><a href="#workshop">Workshop</a></div></div></footer>
+
+  <div class="modal" id="workshopModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box"><button class="close" id="closeModal" aria-label="Закрыть">×</button><div class="section-kicker">Steam Workshop</div><h3 id="modalTitle">Коллекция MetroStroy</h3><p>Здесь будет открываться коллекция дополнений сервера. Добавь ссылку на свою Steam Workshop Collection в настройках сайта в начале файла.</p><div class="empty-collection">Коллекция пока не подключена.<br>После добавления ссылки кнопка будет вести прямо на страницу коллекции Steam.</div></div>
+  </div>
+
+  <script>
+    // НАСТРОЙКИ САЙТА — вставь свои ссылки вместо значений ниже.
+    const SITE_LINKS = {
+      discord: "https://discord.gg/metromart",
+      workshop: "https://steamcommunity.com/sharedfiles/filedetails/?id=3759876572"
+    };
+
+    document.querySelectorAll('[data-link="discord"]').forEach(a => a.href = SITE_LINKS.discord);
+    const workshopBtn = document.getElementById('workshopBtn');
+    workshopBtn.addEventListener('click', () => {
+      if (!SITE_LINKS.workshop.includes('ВСТАВЬ')) window.open(SITE_LINKS.workshop, '_blank', 'noopener');
+      else document.getElementById('workshopModal').classList.add('open');
+    });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('workshopModal').classList.remove('open'));
+    document.getElementById('workshopModal').addEventListener('click', e => { if(e.target.id === 'workshopModal') e.currentTarget.classList.remove('open'); });
+    const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...nav.querySelectorAll('a')];
+    window.addEventListener('scroll', () => {
+      let current = 'updates';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 150) current = s.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }, {passive:true});
+  </script>
+</body>
+</html>
